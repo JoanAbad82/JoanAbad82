@@ -39,7 +39,42 @@ LIMITS = {"accepted_upstream": 5, "accepted_inbound": 3, "external_inbound": 3, 
 
 
 class CuratorError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, stage: str | None = None):
+        super().__init__(message)
+        self.stage = stage
+
+
+# Only locally defined codes may reach CI logs; never print exception text,
+# endpoints, response bodies, repository names or credentials.
+ERROR_CODES = {
+    "GitHub endpoint is not allowlisted": "ENDPOINT_NOT_ALLOWED",
+    "Unexpected GitHub response status": "UNEXPECTED_HTTP_STATUS",
+    "GitHub API unavailable": "API_UNAVAILABLE",
+    "GitHub API response too large": "RESPONSE_TOO_LARGE",
+    "Invalid GitHub JSON": "INVALID_JSON",
+    "Unexpected GitHub response": "INVALID_RESPONSE",
+    "Search results are incomplete": "INCOMPLETE_SEARCH",
+    "Invalid search response": "INVALID_SEARCH",
+    "Incomplete or invalid GitHub search": "INCOMPLETE_OR_INVALID_SEARCH",
+    "Truncated accepted upstream search": "TRUNCATED_UPSTREAM_SEARCH",
+    "Invalid repository metadata": "INVALID_REPO_METADATA",
+    "Missing or potentially truncated PR reviews": "INCOMPLETE_REVIEWS",
+    "Missing or duplicate README boundary marker": "INVALID_README_BOUNDARY",
+    "Invalid README marker order": "INVALID_README_ORDER",
+    "Cannot safely locate profile section insertion point": "MISSING_README_ANCHOR",
+}
+
+
+def safe_failure(exc: Exception) -> str:
+    if not isinstance(exc, CuratorError):
+        return type(exc).__name__
+    reason = ERROR_CODES.get(str(exc), "UNKNOWN_CURATOR_ERROR")
+    stage = exc.stage if exc.stage in (*SEARCH, "repo_metadata", "reviews") else "unspecified"
+    detail = f"CuratorError reason={reason} stage={stage}"
+    cause = exc.__cause__
+    if isinstance(cause, urllib.error.HTTPError) and type(cause.code) is int and 100 <= cause.code <= 599:
+        detail += f" http_status={cause.code}"
+    return detail
 
 
 def github_get(endpoint: str, token: str | None) -> dict[str, Any]:
@@ -169,18 +204,25 @@ def upstream_merge_sort_key(item: Any) -> tuple[str, str]:
 
 def collect(fetch=github_get, token: str | None = None) -> dict[str, Any]:
     # Inject fetch in tests. Runtime requests only use the allowlisted GET client.
-    def search(query: str) -> list[dict[str, Any]]:
+    def fetch_at(stage: str, endpoint: str) -> Any:
+        try:
+            return fetch(endpoint, token)
+        except CuratorError as exc:
+            exc.stage = stage
+            raise
+
+    def search(kind: str, query: str) -> list[dict[str, Any]]:
         url = "/search/issues?" + urllib.parse.urlencode({
             "q": query, "per_page": "100", "sort": "updated", "order": "desc"
         })
-        obj = fetch(url, token)
+        obj = fetch_at(kind, url)
         if type(obj) is not dict or obj.get("incomplete_results") is True or type(obj.get("items")) is not list:
-            raise CuratorError("Incomplete or invalid GitHub search")
+            raise CuratorError("Incomplete or invalid GitHub search", stage=kind)
         if query == SEARCH["accepted_upstream"] and (
             type(obj.get("total_count")) is int
             and obj["total_count"] > len(obj["items"])
         ):
-            raise CuratorError("Truncated accepted upstream search")
+            raise CuratorError("Truncated accepted upstream search", stage=kind)
         return obj["items"]
     cache: dict[str, bool] = {}
     claimed: set[tuple[str, int]] = set()
@@ -188,7 +230,7 @@ def collect(fetch=github_get, token: str | None = None) -> dict[str, Any]:
     for kind, query in SEARCH.items():
         values: list[dict[str, Any]] = []
         seen: set[str] = set()
-        items = search(query)
+        items = search(kind, query)
         if kind == "accepted_upstream":
             items.sort(key=upstream_merge_sort_key, reverse=True)
         for item in items:
@@ -203,9 +245,9 @@ def collect(fetch=github_get, token: str | None = None) -> dict[str, Any]:
                     owner, name = fullname.split("/", 1)
                     if not (LOGIN_RE.fullmatch(owner) and REPO_RE.fullmatch(name)):
                         continue
-                    meta = fetch(f"/repos/{owner}/{name}", token)
+                    meta = fetch_at("repo_metadata", f"/repos/{owner}/{name}")
                     if type(meta) is not dict:
-                        raise CuratorError("Invalid repository metadata")
+                        raise CuratorError("Invalid repository metadata", stage="repo_metadata")
                     cache[fullname] = (meta.get("private") is False and str(meta.get("full_name", "")).lower() == fullname.lower())
                 except (ValueError, AttributeError):
                     continue
@@ -216,9 +258,9 @@ def collect(fetch=github_get, token: str | None = None) -> dict[str, Any]:
             if kind == "external_inbound":
                 # A submitted review is evidence of review activity, not merge approval.
                 owner, name = fullname.split("/", 1)
-                reviews = fetch(f"/repos/{owner}/{name}/pulls/{candidate['number']}/reviews?per_page=100", token)
+                reviews = fetch_at("reviews", f"/repos/{owner}/{name}/pulls/{candidate['number']}/reviews?per_page=100")
                 if type(reviews) is not list or len(reviews) >= 100:
-                    raise CuratorError("Missing or potentially truncated PR reviews")
+                    raise CuratorError("Missing or potentially truncated PR reviews", stage="reviews")
                 reviewed = any(
                     type(review) is dict
                     and type(review.get("user")) is dict
@@ -357,7 +399,7 @@ def main() -> int:
             k: len(snapshot[k]) for k in SEARCH}}, sort_keys=True))
         return 0
     except (CuratorError, OSError, ValueError) as exc:
-        print("Portfolio Pulse aborted safely: " + type(exc).__name__, file=sys.stderr)
+        print("Portfolio Pulse aborted safely: " + safe_failure(exc), file=sys.stderr)
         return 2
 
 

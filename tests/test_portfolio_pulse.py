@@ -224,4 +224,59 @@ class PortfolioPulseTests(unittest.TestCase):
         def broken(url,token):return {"items":[],"incomplete_results":True}
         with self.assertRaises(pulse.CuratorError):
             pulse.collect(fetch=broken)
+class SafeFailureTests(unittest.TestCase):
+    def test_http_failure_preserves_exit_and_files_without_leaking_details(self):
+        import contextlib
+        import io
+        import tempfile
+        import urllib.error
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            readme = Path(tmp) / "README.md"
+            snapshot = Path(tmp) / "profile-pulse.json"
+            readme.write_bytes(b"# Original README")
+            snapshot.write_bytes(b'{"original": true}')
+            error = urllib.error.HTTPError(
+                "https://api.github.com/search/issues?q=PRIVATE_QUERY",
+                503, "PRIVATE_RESPONSE", {}, None,
+            )
+            stderr = io.StringIO()
+            args = ["portfolio_pulse.py", "--readme", str(readme),
+                    "--snapshot", str(snapshot)]
+            with patch.object(pulse.urllib.request, "urlopen", side_effect=error), \
+                 patch.object(sys, "argv", args), contextlib.redirect_stderr(stderr):
+                self.assertEqual(pulse.main(), 2)
+            self.assertEqual(stderr.getvalue(),
+                "Portfolio Pulse aborted safely: CuratorError reason=API_UNAVAILABLE "
+                "stage=accepted_upstream http_status=503\n")
+            self.assertEqual(readme.read_bytes(), b"# Original README")
+            self.assertEqual(snapshot.read_bytes(), b'{"original": true}')
+
+    def test_unknown_error_and_stage_are_redacted(self):
+        exc = pulse.CuratorError("PRIVATE_MESSAGE", stage="PRIVATE_STAGE")
+        self.assertEqual(pulse.safe_failure(exc),
+            "CuratorError reason=UNKNOWN_CURATOR_ERROR stage=unspecified")
+        self.assertEqual(pulse.safe_failure(OSError("PRIVATE_PATH")), "OSError")
+
+    def test_incomplete_search_identifies_stage_and_still_aborts(self):
+        def broken(url, token):
+            return {"items": [], "incomplete_results": True}
+        with self.assertRaises(pulse.CuratorError) as raised:
+            pulse.collect(fetch=broken)
+        self.assertEqual(pulse.safe_failure(raised.exception),
+            "CuratorError reason=INCOMPLETE_OR_INVALID_SEARCH stage=accepted_upstream")
+
+    def test_metadata_failure_does_not_disclose_endpoint(self):
+        delegate = fetch_for(accepted=[
+            issue("ExampleOrg", "alpha", 1, "pull", "JoanAbad82", "closed")])
+        def broken(url, token):
+            if url.startswith("/repos/"):
+                raise pulse.CuratorError("GitHub API unavailable")
+            return delegate(url, token)
+        with self.assertRaises(pulse.CuratorError) as raised:
+            pulse.collect(fetch=broken)
+        self.assertEqual(pulse.safe_failure(raised.exception),
+            "CuratorError reason=API_UNAVAILABLE stage=repo_metadata")
+
 if __name__=="__main__":unittest.main()
