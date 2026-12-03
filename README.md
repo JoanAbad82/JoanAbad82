@@ -18,11 +18,11 @@ It does not represent visitor counts, paid promotion, or an endorsement of unrev
 
 **Accepted upstream contributions**
 
+- [aakash1552005/rerunner #180: feat\(ci\): detect recorded cost regressions](https://github.com/aakash1552005/rerunner/pull/180)
 - [tonydzi/awesome-verified-agents #18: fix\(docs\): restore Agent Retry Rodeo table row](https://github.com/tonydzi/awesome-verified-agents/pull/18)
 - [evapatel123/GitScope #7: fix: distinguish unavailable README evidence from absence](https://github.com/evapatel123/GitScope/pull/7)
 - [aakash1552005/rerunner #145: feat\(cli\): support deterministic cassette pseudonymization \(#98\)](https://github.com/aakash1552005/rerunner/pull/145)
 - [evapatel123/GitScope #3: fix: respect GitHub API limits and preserve evidence integrity \(#2\)](https://github.com/evapatel123/GitScope/pull/3)
-- [rakeshnitb23/toolism #185: test\(rules\): cover generated schema invariants \(#147\)](https://github.com/rakeshnitb23/toolism/pull/185)
 
 **Merged community contributions**
 
