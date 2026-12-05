@@ -18,11 +18,11 @@ It does not represent visitor counts, paid promotion, or an endorsement of unrev
 
 **Accepted upstream contributions**
 
+- [aakash1552005/rerunner #187: feat\(openai\): support Responses API streaming token accounting](https://github.com/aakash1552005/rerunner/pull/187)
 - [aakash1552005/rerunner #184: feat\(eval\): generate concurrent synthetic HTTP replay workloads](https://github.com/aakash1552005/rerunner/pull/184)
 - [aakash1552005/rerunner #180: feat\(ci\): detect recorded cost regressions](https://github.com/aakash1552005/rerunner/pull/180)
 - [tonydzi/awesome-verified-agents #18: fix\(docs\): restore Agent Retry Rodeo table row](https://github.com/tonydzi/awesome-verified-agents/pull/18)
 - [evapatel123/GitScope #7: fix: distinguish unavailable README evidence from absence](https://github.com/evapatel123/GitScope/pull/7)
-- [aakash1552005/rerunner #145: feat\(cli\): support deterministic cassette pseudonymization \(#98\)](https://github.com/aakash1552005/rerunner/pull/145)
 
 **Merged community contributions**
 
