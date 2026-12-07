@@ -18,11 +18,11 @@ It does not represent visitor counts, paid promotion, or an endorsement of unrev
 
 **Accepted upstream contributions**
 
+- [evapatel123/GitScope #17: fix: match complete technology tokens in project recommendations](https://github.com/evapatel123/GitScope/pull/17)
+- [aakash1552005/rerunner #190: feat\(fuzz\): add deterministic cassette fault injection and terminal stream aborts](https://github.com/aakash1552005/rerunner/pull/190)
 - [evapatel123/GitScope #8: fix: disclose incomplete repository coverage \(#5\)](https://github.com/evapatel123/GitScope/pull/8)
 - [aakash1552005/rerunner #187: feat\(openai\): support Responses API streaming token accounting](https://github.com/aakash1552005/rerunner/pull/187)
 - [aakash1552005/rerunner #184: feat\(eval\): generate concurrent synthetic HTTP replay workloads](https://github.com/aakash1552005/rerunner/pull/184)
-- [aakash1552005/rerunner #180: feat\(ci\): detect recorded cost regressions](https://github.com/aakash1552005/rerunner/pull/180)
-- [tonydzi/awesome-verified-agents #18: fix\(docs\): restore Agent Retry Rodeo table row](https://github.com/tonydzi/awesome-verified-agents/pull/18)
 
 **Merged community contributions**
 
