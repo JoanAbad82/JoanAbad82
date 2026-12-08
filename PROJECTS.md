@@ -10,9 +10,13 @@ This is a **curated, non-exhaustive** profile-level map of public project entry 
 | `master-security-review` | Windows security audit utility | Released | `README.md` + latest GitHub release |
 | `mtgsynergy` | Explainable MTG semantic/structural analysis | Active / released | `README.md` + current source/tests |
 | `programacion-practica` | Programming learning platform | Active / released | `README.md` + `AGENTS.md` + schemas/manifests |
+| [gpu-telemetry-gates](https://github.com/JoanAbad82/gpu-telemetry-gates) | Offline normalized telemetry validation; synthetic fixtures only, no scientific or hardware validation | Public utility / no tagged release | [README](https://github.com/JoanAbad82/gpu-telemetry-gates/blob/main/README.md) + tests + CI |
+| [web-mates](https://github.com/JoanAbad82/web-mates) | Open mathematics practice; AI-assisted drafts requiring human review | Public beta / repository and deployment distinct | [README](https://github.com/JoanAbad82/web-mates/blob/main/README.md) + [CONTRIBUTING](https://github.com/JoanAbad82/web-mates/blob/main/CONTRIBUTING.md) |
 | `affiliate-friction-auditor` | Earlier AI-assisted affiliate-friction reference implementation | Reference / no commercial priority | `README.md` + `docs/PROJECT_RETROSPECTIVE.md` + tests/examples |
 | `github-hidden-gems-research-intake` | External research intake | Research-only | `README.md` + research boundaries |
 | `JoanAbad82` | GitHub profile metadata | Profile | `README.md` + `projects.json` |
+
+The profile repository row describes metadata rather than a project entry in `projects.json`. Public previews of private research are linked from the profile only; private implementations are outside this catalog.
 
 ## Interpretation rules
 
