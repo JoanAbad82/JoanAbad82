@@ -310,6 +310,71 @@
         "evidence-aware-routing-overview",
         "controlled-pilot-interest"
       ]
+    },
+    {
+      "repository": "JoanAbad82/gpu-telemetry-gates",
+      "role": "offline-telemetry-validation",
+      "status": "public-no-tagged-release",
+      "language": "Python",
+      "license": "MIT",
+      "canonical_entry": [
+        "README.md",
+        "pyproject.toml",
+        "SHA256SUMS.txt",
+        "tests"
+      ],
+      "verification": [
+        "synthetic fixtures",
+        "tests",
+        "GitHub Actions"
+      ],
+      "interaction": {
+        "accepts_external_hypotheses": false,
+        "preferred_submission": "repository_issues_if_enabled",
+        "production_write_access": false
+      },
+      "capabilities": [
+        "offline-telemetry-validation"
+      ],
+      "limitations": [
+        "Normalized synthetic fixtures only; no real GPU measurements distributed.",
+        "No device access, scientific session validation or physical isolation guarantee."
+      ]
+    },
+    {
+      "repository": "JoanAbad82/web-mates",
+      "role": "mathematics-learning-platform",
+      "status": "public-beta-human-review-required",
+      "language": "JavaScript",
+      "license": "MIT",
+      "live_url": "https://webmates-e3a02-beta.pages.dev/",
+      "canonical_entry": [
+        "README.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "docs/DERECHOS_Y_ALCANCE.md",
+        "tests"
+      ],
+      "verification": [
+        "repository structural checks",
+        "language manifests",
+        "human review issue"
+      ],
+      "interaction": {
+        "accepts_external_hypotheses": false,
+        "preferred_submission": "github_issue",
+        "production_write_access": false,
+        "human_review_required": true,
+        "review_issue_url": "https://github.com/JoanAbad82/web-mates/issues/1"
+      },
+      "capabilities": [
+        "learning-software",
+        "educational-content-review"
+      ],
+      "limitations": [
+        "AI-assisted draft educational material, not certified or independently reviewed in full.",
+        "Repository and deployed beta are distinct versions; automated checks do not replace specialist review."
+      ]
     }
   ],
   "agent_interaction": {
@@ -371,13 +436,20 @@
       "JoanAbad82/mtgsynergy"
     ],
     "learning-software": [
-      "JoanAbad82/programacion-practica"
+      "JoanAbad82/programacion-practica",
+      "JoanAbad82/web-mates"
     ],
     "public-agent-routing": [
       "JoanAbad82/openutilitylab-site"
     ],
     "affiliate-friction-audit": [
       "JoanAbad82/affiliate-friction-auditor"
+    ],
+    "offline-telemetry-validation": [
+      "JoanAbad82/gpu-telemetry-gates"
+    ],
+    "educational-content-review": [
+      "JoanAbad82/web-mates"
     ]
   }
 }
