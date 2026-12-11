@@ -65,11 +65,11 @@ It does not represent visitor counts, paid promotion, or an endorsement of unrev
 
 **Accepted upstream contributions**
 
+- [tonydzi/harness-abc-bench #7: test: reject shallow repositories in keep rate measurement](https://github.com/tonydzi/harness-abc-bench/pull/7)
+- [chrisguidry/docket #678: Fix dependency injection for positional-only task parameters](https://github.com/chrisguidry/docket/pull/678)
 - [RimantasZ/contextspy #111: fix\(db\): repair legacy provider-response index](https://github.com/RimantasZ/contextspy/pull/111)
 - [tonydzi/harness-abc-bench #6: Add reproducible snapshot-cohort keep rate measurement](https://github.com/tonydzi/harness-abc-bench/pull/6)
 - [evapatel123/GitScope #17: fix: match complete technology tokens in project recommendations](https://github.com/evapatel123/GitScope/pull/17)
-- [aakash1552005/rerunner #190: feat\(fuzz\): add deterministic cassette fault injection and terminal stream aborts](https://github.com/aakash1552005/rerunner/pull/190)
-- [evapatel123/GitScope #8: fix: disclose incomplete repository coverage \(#5\)](https://github.com/evapatel123/GitScope/pull/8)
 
 **Merged community contributions**
 
