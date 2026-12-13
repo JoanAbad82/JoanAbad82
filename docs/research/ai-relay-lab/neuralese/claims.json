@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "resource": "AI Relay Lab / Neuralese documentary synthesis",
+  "language": "en",
+  "as_of": "2026-12-13",
+  "canonical": "README.md",
+  "references": "SOURCES.md",
+  "status": "documentary_candidate",
+  "experiments_executed": false,
+  "verified_numeric_samples": 0,
+  "claims": [
+    {
+      "id": "C01",
+      "evidence_class": "author_result",
+      "claim": "Task-specific learned messages can be interpreted through listener behavior; no universal translator established.",
+      "references": [
+        {
+          "source_id": "B01",
+          "locator": "abstract; pp. 232–242",
+          "url": "https://aclanthology.org/P17-1022/",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Not arbitrary model activations."
+    },
+    {
+      "id": "C02",
+      "evidence_class": "author_result",
+      "claim": "Latent collaboration and compressed hidden-state transfer have author-reported evaluations.",
+      "references": [
+        {
+          "source_id": "B02",
+          "locator": "abstract; pp. 168813–168847",
+          "url": "https://proceedings.mlr.press/v306/zou26k.html",
+          "relationship": "supporting_source"
+        },
+        {
+          "source_id": "B03",
+          "locator": "abstract; pp. 27106–27129",
+          "url": "https://aclanthology.org/2026.acl-long.1248/",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "No independent reproduction or general semantic equivalence."
+    },
+    {
+      "id": "C03",
+      "evidence_class": "author_result",
+      "claim": "Faithfulness differs from monitorability; textual reasoning can aid monitoring when needed for a task.",
+      "references": [
+        {
+          "source_id": "S01",
+          "locator": "abstract; pp. 1, 14, 27–28; sections 5–7 and 9",
+          "url": "https://arxiv.org/abs/2507.05246v1",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Evasion possible; no proof of safety or future necessity."
+    },
+    {
+      "id": "C04",
+      "evidence_class": "author_interpretation",
+      "claim": "Monitorability is valuable but fragile and requires assessment alongside alignment and other defenses.",
+      "references": [
+        {
+          "source_id": "S02",
+          "locator": "sections 1–6, pp. 2–7",
+          "url": "https://arxiv.org/abs/2507.11473v2",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Research agenda, not proof of future capability or mandate for disclosure."
+    },
+    {
+      "id": "C05",
+      "evidence_class": "author_result",
+      "claim": "Anthropic reports that selected pretraining-data filtering reduces spontaneous misalignment on specified evaluations even after post-training; other core agentic alignment evaluations show no consistent or significant difference.",
+      "references": [
+        {
+          "source_id": "S03",
+          "locator": "sections 1, 2.2.0, 2.2.2–2.2.4 (Figure 6), 3–5; print pp. 13–16",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Selected models and elicitation conditions; not deployment prevalence or latent communication."
+    },
+    {
+      "id": "C06",
+      "evidence_class": "institutional_draft",
+      "claim": "The Microsoft AI draft expressly excludes Neuralese and other human-unintelligible communication in MAI models’ reasoning and exchanges with other AI systems.",
+      "references": [
+        {
+          "source_id": "S04",
+          "locator": "section 2.4, printed p. 13 (PDF page 14); Preface and Appendix B",
+          "url": "https://microsoft.ai/pdf/MAI_CodeOfConduct.pdf#page=14",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Draft dated 14 September 2026; neither law nor proof of implementation."
+    },
+    {
+      "id": "C07",
+      "evidence_class": "author_interpretation",
+      "claim": "Pachocki distinguishes goal/value alignment and reports that internal evaluations indicate declining dependability of CoT monitoring.",
+      "references": [
+        {
+          "source_id": "S05",
+          "locator": "Intellect we don’t fully understand; Teaching machines to love; Monitoring generalization; Spanish print pp. 2–6",
+          "url": "https://openai.com/index/an-alien-mind/",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Author-reported internal assessment in an essay; not an independently verified universal trend or evidence of a shared latent language."
+    },
+    {
+      "id": "C08",
+      "evidence_class": "institutional_recommendation",
+      "claim": "Microsoft identifies hidden reasoning or communication as an oversight concern and proposes layered safeguards.",
+      "references": [
+        {
+          "source_id": "S06",
+          "locator": "pp. 14, 21, 33–35, 39–46, 50–55, 58",
+          "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/AI-Safety-Cant-Wait.pdf#page=21",
+          "relationship": "supporting_source"
+        }
+      ],
+      "limitation": "Policy framework, not binding law or experimental demonstration of universal neuralese."
+    },
+    {
+      "id": "C09",
+      "evidence_class": "editorial_synthesis",
+      "claim": "The primary sources address adjacent non-equivalent questions; none establishes a general-purpose latent language or decoder.",
+      "references": [
+        {
+          "source_id": "S01",
+          "locator": "abstract; pp. 1, 14, 27–28; sections 5–7 and 9",
+          "url": "https://arxiv.org/abs/2507.05246v1",
+          "relationship": "scope_of_synthesis"
+        },
+        {
+          "source_id": "S02",
+          "locator": "sections 1–6, pp. 2–7",
+          "url": "https://arxiv.org/abs/2507.11473v2",
+          "relationship": "scope_of_synthesis"
+        },
+        {
+          "source_id": "S03",
+          "locator": "sections 1, 2.2.0, 2.2.2–2.2.4 (Figure 6), 3–5; print pp. 13–16",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "relationship": "scope_of_synthesis"
+        },
+        {
+          "source_id": "S04",
+          "locator": "section 2.4, printed p. 13 (PDF page 14); Preface and Appendix B",
+          "url": "https://microsoft.ai/pdf/MAI_CodeOfConduct.pdf#page=14",
+          "relationship": "scope_of_synthesis"
+        },
+        {
+          "source_id": "S05",
+          "locator": "Intellect we don’t fully understand; Teaching machines to love; Monitoring generalization; Spanish print pp. 2–6",
+          "url": "https://openai.com/index/an-alien-mind/",
+          "relationship": "scope_of_synthesis"
+        },
+        {
+          "source_id": "S06",
+          "locator": "pp. 14, 21, 33–35, 39–46, 50–55, 58",
+          "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/AI-Safety-Cant-Wait.pdf#page=21",
+          "relationship": "scope_of_synthesis"
+        }
+      ],
+      "limitation": "Bounded to reviewed evidence."
+    },
+    {
+      "id": "H01",
+      "evidence_class": "project_hypothesis",
+      "claim": "A documented latent channel may be useful if it beats matched baselines under privacy, semantics and oversight constraints.",
+      "references": [
+        {
+          "source_id": "B01",
+          "locator": "abstract; pp. 232–242",
+          "url": "https://aclanthology.org/P17-1022/",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "B02",
+          "locator": "abstract; pp. 168813–168847",
+          "url": "https://proceedings.mlr.press/v306/zou26k.html",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "B03",
+          "locator": "abstract; pp. 27106–27129",
+          "url": "https://aclanthology.org/2026.acl-long.1248/",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "S01",
+          "locator": "abstract; pp. 1, 14, 27–28; sections 5–7 and 9",
+          "url": "https://arxiv.org/abs/2507.05246v1",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "S02",
+          "locator": "sections 1–6, pp. 2–7",
+          "url": "https://arxiv.org/abs/2507.11473v2",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "S04",
+          "locator": "section 2.4, printed p. 13 (PDF page 14); Preface and Appendix B",
+          "url": "https://microsoft.ai/pdf/MAI_CodeOfConduct.pdf#page=14",
+          "relationship": "motivation_only"
+        }
+      ],
+      "limitation": "Not an experimental result or authorization; no samples accepted."
+    },
+    {
+      "id": "H02",
+      "evidence_class": "project_hypothesis",
+      "claim": "Grounded explanations could improve human interpretability; evaluation needs independent listener tests and abstention.",
+      "references": [
+        {
+          "source_id": "B01",
+          "locator": "abstract; pp. 232–242",
+          "url": "https://aclanthology.org/P17-1022/",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "S01",
+          "locator": "abstract; pp. 1, 14, 27–28; sections 5–7 and 9",
+          "url": "https://arxiv.org/abs/2507.05246v1",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "S02",
+          "locator": "sections 1–6, pp. 2–7",
+          "url": "https://arxiv.org/abs/2507.11473v2",
+          "relationship": "motivation_only"
+        },
+        {
+          "source_id": "S05",
+          "locator": "Intellect we don’t fully understand; Teaching machines to love; Monitoring generalization; Spanish print pp. 2–6",
+          "url": "https://openai.com/index/an-alien-mind/",
+          "relationship": "motivation_only"
+        }
+      ],
+      "limitation": "Not a universal decoder; no test executed."
+    }
+  ],
+  "version": "1.1",
+  "editorial_provenance": "AI-assisted drafting and documentary review by ChatGPT for AI Relay Lab; human release review and authorization required.",
+  "license": {
+    "proposed": "CC-BY-4.0",
+    "effective": "only on express authorized publication by the rights holder",
+    "scope": "original editorial expression and selection/arrangement to the extent rights are held; third-party materials excluded",
+    "notice": "SOURCES.md#rights-boundary-and-update-policy",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}
