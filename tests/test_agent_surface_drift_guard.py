@@ -101,6 +101,127 @@ class GuardNetworkFailures(unittest.TestCase):
                 guard.fetch_text("https://raw.githubusercontent.com/JoanAbad82/JoanAbad82/main/network", timeout=2)
 
 
+class GitHubRateLimitTests(unittest.TestCase):
+    URL = "https://api.github.com/repos/JoanAbad82/openutilitylab-site/git/ref/heads/main"
+
+    def error(self, code, headers=None, message=None):
+        body = io.BytesIO(json.dumps({"message": message}).encode()) if message else None
+        return urllib.error.HTTPError(self.URL, code, "synthetic", headers or {}, body)
+
+    def test_primary_reset_and_retry_after_both_respected(self):
+        err = self.error(403, {"X-RateLimit-Remaining": "0",
+                               "X-RateLimit-Reset": "1010", "Retry-After": "15"})
+        with patch.object(guard, "_open_url") as remote, patch.object(guard.time, "sleep") as sleep, patch.object(guard.time, "time", return_value=1000):
+            remote.return_value.__enter__.return_value.status = 200
+            remote.return_value.__enter__.return_value.read.return_value = b"ok"
+            remote.side_effect = [err, remote.return_value]
+            self.assertEqual(guard.fetch_text(self.URL), "ok")
+            sleep.assert_called_once_with(15)
+            self.assertEqual(remote.call_count, 2)
+
+    def test_primary_reset_without_retry_after(self):
+        err = self.error(403, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1010"})
+        with patch.object(guard.time, "time", return_value=1000):
+            classified = guard._classify_http_error(self.URL, err)
+        self.assertEqual(classified.code, "RATE_LIMIT_PRIMARY")
+        self.assertEqual(classified.delay, 11)
+
+    def test_missing_reset_is_not_retried(self):
+        err = self.error(403, {"X-RateLimit-Remaining": "0"})
+        with patch.object(guard, "_open_url", side_effect=err) as remote, patch.object(guard.time, "sleep") as sleep:
+            with self.assertRaises(guard.RateLimitError):
+                guard.fetch_text(self.URL)
+            remote.assert_called_once()
+            sleep.assert_not_called()
+
+    def test_429_retry_after_recovers(self):
+        err = self.error(429, {"Retry-After": "7"})
+        with patch.object(guard, "_open_url") as remote, patch.object(guard.time, "sleep") as sleep:
+            remote.return_value.__enter__.return_value.status = 200
+            remote.return_value.__enter__.return_value.read.return_value = b"ok"
+            remote.side_effect = [err, remote.return_value]
+            self.assertEqual(guard.fetch_text(self.URL), "ok")
+            sleep.assert_called_once_with(7)
+
+    def test_secondary_message_default_wait_and_budget(self):
+        errors = [self.error(403, message="You have exceeded a secondary rate limit.") for _ in range(2)]
+        with patch.object(guard, "_open_url", side_effect=errors) as remote, patch.object(guard.time, "sleep") as sleep:
+            with self.assertRaises(guard.RateLimitError) as raised:
+                guard.fetch_text(self.URL)
+            self.assertEqual(raised.exception.code, "RATE_LIMITED")
+            self.assertEqual(remote.call_count, 2)
+            sleep.assert_called_once_with(60)
+
+    def test_secondary_exponential_retry_and_attempt_cap(self):
+        errors = [self.error(429, {"Retry-After": "2"}) for _ in range(3)]
+        with patch.object(guard, "_open_url", side_effect=errors) as remote, patch.object(guard.time, "sleep") as sleep:
+            with self.assertRaises(guard.RateLimitError):
+                guard.fetch_text(self.URL)
+            self.assertEqual(remote.call_count, 3)
+            self.assertEqual([x.args[0] for x in sleep.call_args_list], [2, 4])
+
+    def test_permission_denied_is_not_retried(self):
+        err = self.error(403, message="Resource not accessible")
+        with patch.object(guard, "_open_url", side_effect=err) as remote, patch.object(guard.time, "sleep") as sleep:
+            with self.assertRaises(guard.DriftError) as raised:
+                guard.fetch_text(self.URL)
+            self.assertEqual(raised.exception.code, "HTTP_FORBIDDEN")
+            remote.assert_called_once()
+            sleep.assert_not_called()
+
+    def test_long_reset_and_malformed_retry_after_fail_closed(self):
+        for headers in ({"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "2000"},
+                        {"Retry-After": "untrusted-header-content"}):
+            with self.subTest(headers=headers), patch.object(guard.time, "time", return_value=1000), patch.object(guard, "_open_url", side_effect=self.error(403, headers)) as remote, patch.object(guard.time, "sleep") as sleep:
+                with self.assertRaises(guard.RateLimitError) as raised:
+                    guard.fetch_text(self.URL)
+                self.assertNotIn("untrusted-header-content", str(raised.exception))
+                remote.assert_called_once()
+                sleep.assert_not_called()
+
+    def test_terminal_rate_limit_stops_other_api_requests(self):
+        run = {"sources": [], "remote_revisions": {}}
+        token = guard._RUN.set(run)
+        try:
+            with patch.object(guard, "_open_url", side_effect=self.error(429, {"Retry-After": "999"})) as remote, patch.object(guard.time, "sleep") as sleep:
+                with self.assertRaises(guard.RateLimitError):
+                    guard.fetch_text(self.URL)
+                other = self.URL.replace("openutilitylab-site", "github-hidden-gems")
+                with self.assertRaisesRegex(guard.DriftError, "API requests stopped"):
+                    guard.fetch_text(other)
+                remote.assert_called_once()
+                sleep.assert_not_called()
+        finally:
+            guard._RUN.reset(token)
+
+    def test_wait_budget_shared_across_api_requests(self):
+        run = {"sources": [], "remote_revisions": {}, "_api_wait": 100}
+        token = guard._RUN.set(run)
+        try:
+            with patch.object(guard, "_open_url", side_effect=self.error(429, {"Retry-After": "30"})) as remote, patch.object(guard.time, "sleep") as sleep:
+                with self.assertRaises(guard.RateLimitError):
+                    guard.fetch_text(self.URL)
+                remote.assert_called_once()
+                sleep.assert_not_called()
+        finally:
+            guard._RUN.reset(token)
+
+    def test_non_api_403_is_not_retried(self):
+        url = guard.LIVE_BASE + "/agents.json"
+        with patch.object(guard, "_open_url", side_effect=self.error(403, {"Retry-After": "1"})) as remote, patch.object(guard.time, "sleep") as sleep:
+            with self.assertRaises(guard.DriftError) as raised:
+                guard.fetch_text(url)
+            self.assertEqual(raised.exception.code, "UNAVAILABLE")
+            remote.assert_called_once()
+            sleep.assert_not_called()
+
+    def test_error_body_not_disclosed(self):
+        err = self.error(403, message="secondary rate limit; SECRET-SYNTHETIC")
+        result = guard._classify_http_error(self.URL, err)
+        self.assertEqual(result.code, "RATE_LIMITED")
+        self.assertNotIn("SECRET-SYNTHETIC", str(result))
+
+
 class GuardReportFailures(unittest.TestCase):
     def _invoke(self, profile_root: Path, report_path: Path, *, fake_checks=None):
         argv = [
