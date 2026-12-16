@@ -26,6 +26,7 @@ LIVE_BASE = "https://openutilitylab.com"
 
 
 MAX_RESPONSE_BYTES = 1024 * 1024
+MAX_API_RETRY_WAIT = 120
 REPOSITORY = re.compile(r"JoanAbad82/[A-Za-z0-9_.-]+", re.IGNORECASE)
 REVISION = re.compile(r"[0-9a-f]{40}")
 _RUN: ContextVar[dict[str, Any] | None] = ContextVar("guard_run", default=None)
@@ -35,6 +36,12 @@ class DriftError(RuntimeError):
     def __init__(self, message: str, code: str = "UNAVAILABLE") -> None:
         super().__init__(message)
         self.code = code
+
+
+class RateLimitError(DriftError):
+    def __init__(self, message: str, delay: int | None, code: str) -> None:
+        super().__init__(message, code)
+        self.delay = delay
 
 
 class DiagnosticErrors(list[str]):
@@ -158,16 +165,78 @@ def validate_schema(instance: dict[str, Any], validator: Any,
             errors.append(message)
 
 
+def _numeric_header(headers, name: str) -> int | None:
+    value = headers.get(name) if headers is not None else None
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{1,12}", value):
+        return int(value)
+    return None
+
+
+def _classify_http_error(url: str, exc: urllib.error.HTTPError) -> DriftError:
+    message = f"HTTP {exc.code} for {url}"
+    if urlsplit(url).hostname != "api.github.com" or exc.code not in {403, 429}:
+        return DriftError(message, "NOT_FOUND" if exc.code == 404 else "UNAVAILABLE")
+    headers = exc.headers
+    remaining = _numeric_header(headers, "X-RateLimit-Remaining")
+    reset = _numeric_header(headers, "X-RateLimit-Reset")
+    retry_after = _numeric_header(headers, "Retry-After")
+    retry_present = headers is not None and headers.get("Retry-After") is not None
+    # Inspect at most 4 KiB; never retain or print an arbitrary error body.
+    rate_message = False
+    if exc.code == 403 and remaining != 0 and not retry_present:
+        try:
+            body = json.loads(exc.read(4096))
+            detail = body.get("message", "") if isinstance(body, dict) else ""
+            rate_message = isinstance(detail, str) and "rate limit" in detail.lower()
+        except (ValueError, TypeError, OSError, AttributeError):
+            pass
+    if remaining != 0 and not retry_present and not rate_message and exc.code != 429:
+        return DriftError(message, "HTTP_FORBIDDEN")
+    # Only bounded numeric response headers enter the diagnostic.
+    message += (f" (remaining={remaining}, reset={reset}, "
+                f"retry_after={retry_after})")
+    code = "RATE_LIMIT_PRIMARY" if remaining == 0 else "RATE_LIMITED"
+    # Missing primary reset or malformed Retry-After: no speculative retry.
+    if (remaining == 0 and reset is None) or (retry_present and retry_after is None):
+        return RateLimitError(message, None, code)
+    if remaining == 0:
+        delay = max(1, reset - int(time.time()) + 1, retry_after or 0)
+    else:
+        delay = max(1, retry_after) if retry_after is not None else 60
+    return RateLimitError(message, delay, code)
+
+
 def fetch_text(url: str, timeout: int = 20) -> str:
     validate_destination(url)
     url = _pin_raw_url(url)
-    # A transient 503 is not evidence of drift. Retry, but never accept
-    # an unavailable endpoint as verified.
+    run = _RUN.get()
+    is_api = urlsplit(url).hostname == "api.github.com"
+    if is_api and run is not None and "_api_stop" in run:
+        message, code = run["_api_stop"]
+        raise DriftError(f"API requests stopped after {message}", code)
+    waited = 0
     for attempt in range(3):
         try:
             return _fetch_text_once(url, timeout)
         except DriftError as exc:
             cause = exc.__cause__
+            if isinstance(exc, RateLimitError):
+                delay = exc.delay
+                if delay is not None and exc.code != "RATE_LIMIT_PRIMARY":
+                    delay *= 2 ** attempt
+                spent = run.get("_api_wait", 0) if run is not None else waited
+                if delay is not None and attempt < 2 and spent + delay <= MAX_API_RETRY_WAIT:
+                    time.sleep(delay)
+                    waited += delay
+                    if run is not None:
+                        run["_api_wait"] = spent + delay
+                    continue
+                if run is not None:
+                    run["_api_stop"] = (str(exc), exc.code)
+                raise
+            if is_api and exc.code == "HTTP_FORBIDDEN" and run is not None:
+                run["_api_stop"] = (str(exc), exc.code)
+            # Preserve the existing transient 503 policy.
             if (not isinstance(cause, urllib.error.HTTPError)
                     or cause.code != 503 or attempt == 2):
                 raise
@@ -203,8 +272,11 @@ def _fetch_text_once(url: str, timeout: int) -> str:
             except UnicodeDecodeError as exc:
                 raise DriftError(f"Invalid UTF-8 at {url}", "INVALID_DATA") from exc
     except urllib.error.HTTPError as exc:
-        raise DriftError(f"HTTP {exc.code} for {url}",
-                         "NOT_FOUND" if exc.code == 404 else "UNAVAILABLE") from exc
+        try:
+            error = _classify_http_error(url, exc)
+        finally:
+            exc.close()
+        raise error from exc
     except urllib.error.URLError as exc:
         if isinstance(exc.reason, TimeoutError):
             raise DriftError(f"Timeout for {url}: {exc.reason}") from exc
@@ -724,6 +796,9 @@ def main() -> int:
     finally:
         _RUN.reset(token)
 
+    # Internal run-local retry bookkeeping is not part of either report contract.
+    run.pop("_api_stop", None)
+    run.pop("_api_wait", None)
     report = {
         "schema_version": "1.0",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
