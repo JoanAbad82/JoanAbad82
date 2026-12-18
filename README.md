@@ -65,11 +65,11 @@ It does not represent visitor counts, paid promotion, or an endorsement of unrev
 
 **Accepted upstream contributions**
 
+- [Jwuthri/Tracely-ai #144: fix: preserve validated usage for incomplete Decisions API responses](https://github.com/Jwuthri/Tracely-ai/pull/144)
 - [adhit-r/fairmind #631: docs: require PostgreSQL in contributor setup](https://github.com/adhit-r/fairmind/pull/631)
 - [skillshield-hq/skillshield #303: feat: add offline synthetic false-positive benchmark core](https://github.com/skillshield-hq/skillshield/pull/303)
 - [tonydzi/harness-abc-bench #7: test: reject shallow repositories in keep rate measurement](https://github.com/tonydzi/harness-abc-bench/pull/7)
 - [chrisguidry/docket #678: Fix dependency injection for positional-only task parameters](https://github.com/chrisguidry/docket/pull/678)
-- [RimantasZ/contextspy #111: fix\(db\): repair legacy provider-response index](https://github.com/RimantasZ/contextspy/pull/111)
 
 **Merged community contributions**
 
