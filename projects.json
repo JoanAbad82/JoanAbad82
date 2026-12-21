@@ -71,6 +71,9 @@
         "static-analysis",
         "falsification",
         "evidence-boundary-review"
+      ],
+      "limitations": [
+        "Active status does not establish V1 operational acceptance; consult PROJECT_STATUS.json."
       ]
     },
     {
@@ -374,6 +377,35 @@
       "limitations": [
         "AI-assisted draft educational material, not certified or independently reviewed in full.",
         "Repository and deployed beta are distinct versions; automated checks do not replace specialist review."
+      ]
+    },
+    {
+      "repository": "JoanAbad82/python-api-regression-demo",
+      "role": "synthetic-api-regression-demo",
+      "status": "public-synthetic-demonstration",
+      "language": "Python",
+      "license": "MIT",
+      "canonical_entry": [
+        "README.md",
+        "EVIDENCE.md",
+        "LICENSE",
+        "SHA256SUMS",
+        "api.py",
+        "test_api.py"
+      ],
+      "verification": [
+        "test_api.py",
+        "EVIDENCE.md",
+        "SHA256SUMS"
+      ],
+      "interaction": {
+        "accepts_external_hypotheses": false,
+        "production_write_access": false
+      },
+      "capabilities": [],
+      "limitations": [
+        "Synthetic in-process WSGI demonstration; not a client project, production service, or validated commercial integration.",
+        "No live HTTP socket traffic, external service integration, performance, or production-readiness claims."
       ]
     }
   ],

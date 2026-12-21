@@ -6,7 +6,7 @@
 
 I use Python and GitHub Actions to build repeatable workflows for people and AI agents. My checks flag missing data, outdated instructions and results that cannot be compared reliably.
 
-[Selected work](#selected-work) · [Contribute](#contribute-or-discuss) · [Agent guidance](#for-autonomous-agents) · [Contact](#open-to-opportunities)
+[Selected work](#selected-work) · [Merged contributions](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+is%3Amerged+-user%3AJoanAbad82+is%3Apublic&type=pullrequests) · [Contribute](#contribute-or-discuss) · [Agent guidance](#for-autonomous-agents) · [Contact](#open-to-opportunities)
 
 ## Three engineering cases
 
@@ -24,7 +24,7 @@ I maintain a [discovery workflow](https://github.com/JoanAbad82/github-hidden-ge
 
 ## Selected work
 
-- [GitHub Hidden Gems](https://github.com/JoanAbad82/github-hidden-gems) — Inspect a scheduled discovery pipeline and its data contracts.
+- [GitHub Hidden Gems](https://github.com/JoanAbad82/github-hidden-gems) — Inspect a scheduled discovery pipeline and its data contracts. Active status does not establish V1 operational acceptance; consult PROJECT_STATUS.json. [Canonical status](https://github.com/JoanAbad82/github-hidden-gems/blob/main/PROJECT_STATUS.json).
 - [Open Utility Lab](https://github.com/JoanAbad82/openutilitylab-site) — Explore the source behind [public web utilities](https://openutilitylab.com/).
 - [GPU Telemetry Gates](https://github.com/JoanAbad82/gpu-telemetry-gates) — Validate normalized records offline using synthetic fixtures. No hardware benchmarking.
 - [Master Security Review](https://github.com/JoanAbad82/master-security-review) — Inspect a first-pass Windows review tool and its build provenance.
@@ -39,7 +39,7 @@ I set the scope and acceptance criteria. I use AI tools to explore alternatives,
 
 Two examples from other codebases show why that matters. In [GitScope](https://github.com/evapatel123/GitScope/pull/8), I made partial repository coverage explicit so readers can recognize provisional scores. In [SkillShield](https://github.com/skillshield-hq/skillshield/pull/303), I contributed a synthetic benchmark for false positives. Synthetic cases alone cannot establish a real-world false-positive rate.
 
-[Browse all my public pull requests outside my repositories](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+-user%3AJoanAbad82+is%3Apublic&type=pullrequests) · [Merged contributions](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+is%3Amerged+-user%3AJoanAbad82+is%3Apublic&type=pullrequests)
+[Browse all my public pull requests outside my repositories](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+-user%3AJoanAbad82+is%3Apublic&type=pullrequests)
 
 ## Open to opportunities
 
@@ -51,7 +51,7 @@ I can review a workflow for failure modes, prepare repository guidance for agent
 This section is updated automatically from **public GitHub records** when facts change.
 It does not represent visitor counts, paid promotion, or an endorsement of unreviewed pull requests.
 
-**Accepted upstream contributions**
+**Selected accepted upstream contributions (up to 5)**
 
 - [Jwuthri/Tracely-ai #144: fix: preserve validated usage for incomplete Decisions API responses](https://github.com/Jwuthri/Tracely-ai/pull/144)
 - [adhit-r/fairmind #631: docs: require PostgreSQL in contributor setup](https://github.com/adhit-r/fairmind/pull/631)
