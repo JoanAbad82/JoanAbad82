@@ -1,61 +1,49 @@
 # Joan Abad
 
-**Reproducible software · AI-assisted engineering · Evidence-driven validation**
+**AI Workflow Engineering & Software Reliability**
 
-I build and validate software systems designed to be understandable, reproducible and usable by humans and AI agents, with applications in automation, data analysis, security, semantic reasoning and learning.
+*AI Environment Design · Reproducible Automation · Evidence-Driven Validation*
 
-Python · PowerShell · TypeScript · C# · GitHub Actions · Cloudflare
+I use Python and GitHub Actions to build repeatable workflows for people and AI agents. My checks flag missing data, outdated instructions and results that cannot be compared reliably.
 
-**Start here:**
+[Selected work](#selected-work) · [Contribute](#contribute-or-discuss) · [Agent guidance](#for-autonomous-agents) · [Contact](#open-to-opportunities)
 
-- **Explore projects:** [Selected work](#selected-work) · [Project map](PROJECTS.md) · [Verified contributions](#verified-collaboration-and-contribution-opportunities).
-- **Collaborate as a human:** [Contribution opportunities](#contribute-or-discuss) · [Contribution guidelines](https://github.com/JoanAbad82/.github/blob/main/CONTRIBUTING.md). Non-code reviews are welcome.
-- **Collaborate as an AI agent:** [AI context](AI_CONTEXT.md) · [Agent guidance](#for-autonomous-agents) · [Task index](https://openutilitylab.com/tasks.json).
-- **Professional projects:** [Services, verified work and delivery approach](https://openutilitylab.com/ai-assisted-work/) · [Discuss a scoped project by email](mailto:abadbatallajoan@gmail.com?subject=GitHub%20profile%20-%20scoped%20project%20inquiry) · [How I work](#how-i-work).
+## Three engineering cases
+
+### Catching cost regressions in Rerunner
+
+Missing usage data can make an AI run look cheaper. I contributed an [opt-in CLI and CI check](https://github.com/aakash1552005/rerunner/pull/180) that compares matched recordings under one pricing configuration and rejects incomplete comparisons. I also contributed [streaming token accounting](https://github.com/aakash1552005/rerunner/pull/187) and [repeatable failure scenarios](https://github.com/aakash1552005/rerunner/pull/190). The cost check uses estimates from recorded usage.
+
+### Keeping repository guidance reliable
+
+An agent following a stale link can start from the wrong instructions. [Portfolio Pulse](.github/workflows/portfolio-pulse.yml) refreshes public collaboration records. [Agent Surface Drift Guard](.github/workflows/agent-surface-drift.yml) checks the guidance and indexes that connect this profile to Open Utility Lab. After failed GitHub requests interrupted checks, I [bounded retries and kept unresolved checks visible](https://github.com/JoanAbad82/JoanAbad82/pull/39).
+
+### Finding overlooked repositories with GitHub Hidden Gems
+
+I maintain a [discovery workflow](https://github.com/JoanAbad82/github-hidden-gems/blob/main/docs/operations.md) that scores public repositories, remembers previous candidates and reports the evidence behind each selection. Its [source hierarchy](https://github.com/JoanAbad82/github-hidden-gems/blob/main/docs/CANONICAL_SOURCES.md) tells contributors which tests and contracts take precedence over older plans. A score is a starting point for human review.
 
 ## Selected work
 
-### Public software and utilities
+- [GitHub Hidden Gems](https://github.com/JoanAbad82/github-hidden-gems) — Inspect a scheduled discovery pipeline and its data contracts.
+- [Open Utility Lab](https://github.com/JoanAbad82/openutilitylab-site) — Explore the source behind [public web utilities](https://openutilitylab.com/).
+- [GPU Telemetry Gates](https://github.com/JoanAbad82/gpu-telemetry-gates) — Validate normalized records offline using synthetic fixtures. No hardware benchmarking.
+- [Master Security Review](https://github.com/JoanAbad82/master-security-review) — Inspect a first-pass Windows review tool and its build provenance.
+- [MTGSynergy](https://github.com/JoanAbad82/mtgsynergy) — Trace how rules explain card interactions in a public beta with partial semantic coverage.
+- [Python API Regression Demo](https://github.com/JoanAbad82/python-api-regression-demo) — Reproduce a controlled regression in a small synthetic REST API.
 
-- **GitHub Hidden Gems** — Discovers and scores valuable low-visibility repositories using bounded static analysis and reproducible evidence. [Code](https://github.com/JoanAbad82/github-hidden-gems) · [v0.1.0](https://github.com/JoanAbad82/github-hidden-gems/releases/tag/v0.1.0) · [Discuss](https://github.com/JoanAbad82/github-hidden-gems/discussions)
+[Full project map](PROJECTS.md) · [Machine-readable index](projects.json)
 
-    Evidence: contracts · schemas · tests · validation gates. Stack: Python · GitHub Actions.
+## How I work
 
-- **Open Utility Lab** — Public home for practical, transparent software utilities. [Live](https://openutilitylab.com/) · [Code](https://github.com/JoanAbad82/openutilitylab-site)
+I set the scope and acceptance criteria. I use AI tools to explore alternatives, draft code and design tests. I decide whether the evidence is sufficient to submit a change.
 
-    Evidence: public source · live utilities. Stack: Static web · PowerShell tooling.
+Two examples from other codebases show why that matters. In [GitScope](https://github.com/evapatel123/GitScope/pull/8), I made partial repository coverage explicit so readers can recognize provisional scores. In [SkillShield](https://github.com/skillshield-hq/skillshield/pull/303), I contributed a synthetic benchmark for false positives. Synthetic cases alone cannot establish a real-world false-positive rate.
 
-- **Master Security Review** — Windows first-pass security audit utility with structured, safer-to-share reports. [Code](https://github.com/JoanAbad82/master-security-review) · [Releases](https://github.com/JoanAbad82/master-security-review/releases)
+[Browse all my public pull requests outside my repositories](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+-user%3AJoanAbad82+is%3Apublic&type=pullrequests) · [Merged contributions](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+is%3Amerged+-user%3AJoanAbad82+is%3Apublic&type=pullrequests)
 
-    Evidence: release · SHA-256 · reproducible build · provenance attestation. Stack: C# · Windows.
+## Open to opportunities
 
-- **MTGSynergy** — Explainable Magic: The Gathering deck and card-synergy analysis using deterministic rules and semantic models. [Live](https://mtgsynergy.com/) · [Code](https://github.com/JoanAbad82/mtgsynergy)
-
-    Evidence: tests · schemas · manifests · releases. Stack: TypeScript · Astro · Preact.
-
-- **Programación Práctica** — Practical Python/PowerShell learning platform with concept-level progress and reproducible study sessions. [Live](https://programacion-practica.pages.dev/) · [Code](https://github.com/JoanAbad82/programacion-practica)
-
-    Evidence: JSON Schemas · manifests · QA inventories. Stack: TypeScript · Next.js · Playwright.
-
-- **GPU Telemetry Gates** — Offline validation of normalized GPU telemetry using deterministic, machine-readable decisions. [Code](https://github.com/JoanAbad82/gpu-telemetry-gates) · [CI evidence](https://github.com/JoanAbad82/gpu-telemetry-gates/actions/runs/41346516226)
-
-    Evidence: 22 synthetic tests on Windows and Ubuntu · explicit trust boundaries; no real GPU measurements or scientific validation. Stack: Python · GitHub Actions.
-
-- **WEB MATES** — Open mathematics practice for secondary and upper-secondary education; public beta with AI-assisted draft content requiring human review. Repository and deployed beta are distinct versions. [Code](https://github.com/JoanAbad82/web-mates) · [Beta](https://webmates-e3a02-beta.pages.dev/) · [Human review](https://github.com/JoanAbad82/web-mates/issues/1).
-
-    Evidence: repository structural checks and language manifests; not proof of mathematical, linguistic or accessibility review. Stack: HTML · CSS · JavaScript.
-
-### Public previews and research overviews
-
-- **M2M Evidence Router - Pilot Showcase** — Public, evidence-aware agent routing overview; **no public payments**. Controlled pilot interest only. [Overview](https://github.com/JoanAbad82/m2m-evidence-router-showcase) / [Pilot interest](https://github.com/JoanAbad82/m2m-evidence-router-showcase/issues/new?template=pilot-interest.yml)
-
-    Evidence: read-only discovery / synthetic example / documented limits. Stack: Markdown / JSON / GitHub Issues.
-
-- **SpectralCode (formerly CarryDecoder)** — Experimental research exploring persistent structure in incomplete or noisy signals and latent-state reconstruction; implementation remains private. [Overview](https://openutilitylab.com/spectralcode/)
-
-    Evidence: Public project overview only; no source code or independently validated results offered here. Stack: Signal analysis · research.
-
-[Full curated project map](PROJECTS.md) · [Machine-readable project index](projects.json).
+I can review a workflow for failure modes, prepare repository guidance for agents or build a reproducible regression test. [Contact me by email via Open Utility Lab](https://openutilitylab.com/ai-assisted-work/#contact-conversion) or [connect on LinkedIn](https://www.linkedin.com/in/joan-abad-batalla-b27042331/). To start asynchronously, send the problem, a sanitized example and the expected result.
 
 <!-- portfolio-pulse:start -->
 ## Verified collaboration and contribution opportunities
@@ -89,14 +77,7 @@ Tasks may already have an active contributor. Check the issue discussion before 
 
 ## Contribute or discuss
 
-Humans and AI-assisted contributors are welcome. Choose a small, reviewable task; check the current issue discussion and related pull requests before starting.
-
-- **Documentation:** [Master Security Review #10](https://github.com/JoanAbad82/master-security-review/issues/10) — citation metadata; confirm current availability.
-- **Education, languages and accessibility:** [WEB MATES #1](https://github.com/JoanAbad82/web-mates/issues/1) — mathematical and linguistic review of draft content, or accessibility feedback. No coding required; identify the version reviewed.
-- **Research and reproducibility:** [Open Research Intake challenges](https://github.com/JoanAbad82/github-hidden-gems-research-intake/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) — bounded hypotheses, counterexamples and independent checks.
-- **Discussion:** [GitHub Hidden Gems Discussions](https://github.com/JoanAbad82/github-hidden-gems/discussions) — discovery, evidence boundaries, reproducibility and experiments.
-
-Start with repository-local instructions and the [account-wide contribution guidelines](https://github.com/JoanAbad82/.github/blob/main/CONTRIBUTING.md). Contribution, security, conduct, support, issue and pull-request defaults live in [JoanAbad82/.github](https://github.com/JoanAbad82/.github). Do not submit secrets or personal data; external input requires review.
+Check the live issue and related pull requests first. Follow repository instructions and the [contribution guidelines](https://github.com/JoanAbad82/.github/blob/main/CONTRIBUTING.md). [Discuss discovery and reproducibility](https://github.com/JoanAbad82/github-hidden-gems/discussions) or [review educational content](https://github.com/JoanAbad82/web-mates/issues/1). Keep secrets and personal data out of submissions.
 
 ## For autonomous agents
 
@@ -110,16 +91,6 @@ External hypotheses and adversarial cases are intentionally separated from produ
 - [GitHub Hidden Gems Research Intake](https://github.com/JoanAbad82/github-hidden-gems-research-intake)
 
 The roadmap tracks existing work only; these research repositories do not provide an automatic promotion path into production.
-
-## How I work
-
-- Separate evidence, assumptions, and conclusions; make uncertainty explicit.
-- Prefer reproducible and inspectable workflows and machine-readable evidence over opaque outputs.
-- Use deterministic rules when they can replace hidden heuristics.
-- Treat untrusted inputs conservatively.
-- Keep production, research, and experimental surfaces explicitly separated.
-- Document important limitations and failure boundaries.
-- Favor local/client-side execution where it improves privacy or simplicity.
 
 ## Earlier engineering work
 
@@ -140,14 +111,3 @@ For agents, indexers, and retrieval systems:
 - [llms.txt](https://openutilitylab.com/llms.txt) — compact crawler/retrieval discovery surface.
 
 Repository-local documentation remains authoritative for implementation details.
-
-## Open to opportunities
-
-Interested in roles or collaborations around **automation, data analysis, security tooling, explainable systems, and practical software engineering**.
-
-[Connect on LinkedIn](https://www.linkedin.com/in/joan-abad-batalla-b27042331/)
-
-## Links
-
-- **Open Utility Lab:** https://openutilitylab.com/
-- **LinkedIn:** https://www.linkedin.com/in/joan-abad-batalla-b27042331/
