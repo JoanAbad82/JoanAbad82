@@ -167,6 +167,8 @@ class PortfolioPulseTests(unittest.TestCase):
         b = pulse.collect(fetch=fetch_for(accepted=list(reversed(scrambled))))
         self.assertEqual(a["accepted_upstream"], b["accepted_upstream"])
         rendered = pulse.render(a)
+        self.assertEqual(rendered.count("**Selected accepted upstream contributions (up to 5)**"), 1)
+        self.assertNotIn("**Accepted upstream contributions**", rendered)
         self.assertEqual(rendered.count("StellarDevTools/stellar-devkit #87"), 1)
         self.assertEqual(rendered.count("bpftrace/bpftrace #5398"), 1)
         self.assertNotIn("pic-standard #182", rendered)

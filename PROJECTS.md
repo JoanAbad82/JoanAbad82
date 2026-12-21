@@ -5,7 +5,7 @@ This is a **curated, non-exhaustive** profile-level map of public project entry 
 | Repository | Role | Status | Canonical entry point |
 |---|---|---|---|
 | m2m-evidence-router-showcase | Public M2M discovery and controlled pilot interest, no public economic execution | Public preview / interest only | [README](https://github.com/JoanAbad82/m2m-evidence-router-showcase) + docs/READINESS.md |
-| `github-hidden-gems` | Repository discovery / evidence-driven scoring | Active | `README.md` + current contracts/tests |
+| `github-hidden-gems` | Repository discovery / evidence-driven scoring | Active. Active status does not establish V1 operational acceptance; consult PROJECT_STATUS.json. | `README.md` + current contracts/tests + [PROJECT_STATUS.json](https://github.com/JoanAbad82/github-hidden-gems/blob/main/PROJECT_STATUS.json) |
 | `openutilitylab-site` | Public utility website | Active / live | `README.md` + live site |
 | `master-security-review` | Windows security audit utility | Released | `README.md` + latest GitHub release |
 | `mtgsynergy` | Explainable MTG semantic/structural analysis | Active / released | `README.md` + current source/tests |
@@ -14,6 +14,7 @@ This is a **curated, non-exhaustive** profile-level map of public project entry 
 | [web-mates](https://github.com/JoanAbad82/web-mates) | Open mathematics practice; AI-assisted drafts requiring human review | Public beta / repository and deployment distinct | [README](https://github.com/JoanAbad82/web-mates/blob/main/README.md) + [CONTRIBUTING](https://github.com/JoanAbad82/web-mates/blob/main/CONTRIBUTING.md) |
 | `affiliate-friction-auditor` | Earlier AI-assisted affiliate-friction reference implementation | Reference / no commercial priority | `README.md` + `docs/PROJECT_RETROSPECTIVE.md` + tests/examples |
 | `github-hidden-gems-research-intake` | External research intake | Research-only | `README.md` + research boundaries |
+| [python-api-regression-demo](https://github.com/JoanAbad82/python-api-regression-demo) | Synthetic Python API regression detection demonstration | Public synthetic demonstration; no production or client-service claims | [README](https://github.com/JoanAbad82/python-api-regression-demo/blob/main/README.md) + [EVIDENCE.md](https://github.com/JoanAbad82/python-api-regression-demo/blob/main/EVIDENCE.md) + [test_api.py](https://github.com/JoanAbad82/python-api-regression-demo/blob/main/test_api.py) + [SHA256SUMS](https://github.com/JoanAbad82/python-api-regression-demo/blob/main/SHA256SUMS) |
 | `JoanAbad82` | GitHub profile metadata | Profile | `README.md` + `projects.json` |
 
 The profile repository row describes metadata rather than a project entry in `projects.json`. Public previews of private research are linked from the profile only; private implementations are outside this catalog.

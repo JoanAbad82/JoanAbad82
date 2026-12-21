@@ -303,7 +303,7 @@ def render(snapshot: dict[str, Any]) -> str:
         "",
     ]
     groups = [
-        ("accepted_upstream", "**Accepted upstream contributions**"),
+        ("accepted_upstream", "**Selected accepted upstream contributions (up to 5)**"),
         ("accepted_inbound", "**Merged community contributions**"),
         ("external_inbound", "**Open community pull requests**"),
         ("contribution_tasks", "**Starter tasks open to contributors**"),
