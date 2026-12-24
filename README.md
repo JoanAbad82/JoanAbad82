@@ -53,11 +53,11 @@ It does not represent visitor counts, paid promotion, or an endorsement of unrev
 
 **Selected accepted upstream contributions (up to 5)**
 
+- [pacocartones/market-data-sanity-checker #447: fix: compare dividend amounts using explicit currencies](https://github.com/pacocartones/market-data-sanity-checker/pull/447)
 - [tyxben/arcana #13: test: enforce pinned context L0 fidelity during compression](https://github.com/tyxben/arcana/pull/13)
 - [aakash1552005/rerunner #253: feat\(otel\): export measured tool latency and GenAI usage over OTLP/HTTP](https://github.com/aakash1552005/rerunner/pull/253)
 - [Jwuthri/Tracely-ai #144: fix: preserve validated usage for incomplete Decisions API responses](https://github.com/Jwuthri/Tracely-ai/pull/144)
 - [adhit-r/fairmind #631: docs: require PostgreSQL in contributor setup](https://github.com/adhit-r/fairmind/pull/631)
-- [skillshield-hq/skillshield #303: feat: add offline synthetic false-positive benchmark core](https://github.com/skillshield-hq/skillshield/pull/303)
 
 **Merged community contributions**
 
