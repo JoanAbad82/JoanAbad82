@@ -1,8 +1,10 @@
 # Joan Abad
 
-**Knowledge Engineering & Software Reliability**
+**AI Systems, Knowledge Engineering & Software Reliability**
 
-I turn domain rules into tools people can inspect. I also test AI workflows for missing data and unreliable cost estimates.
+I turn domain rules into tools people can inspect. I test how AI systems handle missing evidence, from incomplete token counts to instructions lost during context compression.
+
+[Explore eight open source contributions](https://github.com/JoanAbad82/JoanAbad82/blob/main/CONTRIBUTIONS.md) · [Tool latency in Rerunner](https://github.com/aakash1552005/rerunner/pull/253) · [Benchmark accuracy in SkillShield](https://github.com/skillshield-hq/skillshield/pull/359)
 
 [Selected work](#selected-work) · [Merged contributions](https://github.com/search?q=author%3AJoanAbad82+is%3Apr+is%3Amerged+-user%3AJoanAbad82+is%3Apublic&type=pullrequests) · [Contribute](#contribute-or-discuss) · [Agent guidance](#for-autonomous-agents) · [Contact](#open-to-opportunities)
 
@@ -34,11 +36,7 @@ What needs investigation on Windows? A desktop launcher runs checks and groups f
 
 I use AI to explore alternatives, draft code and design tests. I set acceptance criteria and review the evidence before submitting changes.
 
-Three examples merged by other projects show what I check.
-
-- [Rerunner #180](https://github.com/aakash1552005/rerunner/pull/180) rejects incomplete usage comparisons before estimating cost regressions.
-- [SkillShield #303](https://github.com/skillshield-hq/skillshield/pull/303) tests false positives offline with synthetic cases. Real-world rates remain unknown.
-- [Docket #678](https://github.com/chrisguidry/docket/pull/678) fixes dependency injection for positional-only task parameters.
+Two questions guide my regression tests. Does a [Rust probe actually fire](https://github.com/bpftrace/bpftrace/pull/5398) when the function runs? Do [pinned instructions survive compression](https://github.com/tyxben/arcana/pull/13) word for word?
 
 <!-- portfolio-pulse:start -->
 ## Verified collaboration and contribution opportunities
